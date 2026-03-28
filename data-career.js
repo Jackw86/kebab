@@ -1,0 +1,176 @@
+'use strict';
+
+// ============================================================
+//  PitchIQ — data-career.js
+//  4 chapters · ~120 questions
+//  Football business, scouting, contracts, club structure
+//  Load AFTER data.js
+// ============================================================
+
+var CAREER_CHAPTERS = [
+
+  { id:'biz1', title:'How Clubs Make Money', emoji:'💰',
+    cat:'Football Business', xp:25, order:70,
+    desc:'Understand the business side of the game that every aspiring professional needs to know.',
+    questions:[
+      { q:'What are the three main revenue streams for most football clubs?', difficulty:2, a:1,
+        opts:['Ticket sales, merchandise and loans','Broadcasting rights, matchday revenue (tickets/hospitality) and commercial revenue (sponsorship, merchandise)','Transfer fees, wages and operating costs','Stadium naming rights, kit deals and shirt sales'],
+        exp:'The "big three" revenue streams — broadcast, matchday and commercial — vary enormously between clubs. Elite European clubs generate over £500m annually.' },
+      { q:'What is a "broadcasting deal" in football?', difficulty:1, a:2,
+        opts:['A media training contract','A deal between two clubs to share footage','An agreement between a league or club and broadcasters to show matches — the revenue is shared among clubs based on league position, appearances and a base fee','A social media agreement'],
+        exp:'Broadcasting rights transformed football finances. The Premier League\'s domestic and international rights are sold together, generating several billion pounds per cycle.' },
+      { q:'How are Premier League TV rights distributed among clubs?', difficulty:3, a:0,
+        opts:['A combination of equal share (50%), merit payment based on league position (25%) and facility fees based on appearances (25%) — meaning all clubs receive a substantial base even if relegated','Only the top clubs get TV money','Based purely on league position','Based purely on how many games are broadcast'],
+        exp:'The redistributive element of Premier League TV money is specifically designed to reduce the gap between clubs — the bottom club still receives substantial TV revenue.' },
+      { q:'What does "commercial revenue" mean for a football club?', difficulty:2, a:3,
+        opts:['Revenue from buying and selling players','Revenue from food and drink sales only','Revenue from ticket sales','Revenue from sponsorships, kit deals, stadium naming rights, merchandise and commercial partnerships'],
+        exp:'Commercial revenue is the fastest-growing revenue stream — Manchester United\'s commercial income exceeds their matchday revenue significantly.' },
+      { q:'What is a "shirt sponsorship" and what can it be worth?', difficulty:1, a:1,
+        opts:['Only small clubs use shirt sponsors','A commercial deal where a company pays the club to display their brand on the playing kit — worth £10m-£70m+ per season for elite clubs','A club branding exercise','Only relevant for international clubs'],
+        exp:'Shirt sponsorships are among the most visible commercial deals — Manchester United\'s TeamViewer deal was worth approximately £47m per year.' },
+      { q:'What is "FFP" (Financial Fair Play)?', difficulty:2, a:2,
+        opts:['A players\' union agreement','A FIFA rule about maximum wages','UEFA regulations requiring clubs to balance their football-related spending with their football-related income — preventing clubs from spending far more than they earn indefinitely','A league-specific points system'],
+        exp:'FFP was designed to prevent unlimited spending by wealthy owners — clubs must not lose more than €30m over a rolling three-year period without having the excess covered by owner investment.' },
+      { q:'What is a "stadium naming rights deal"?', difficulty:2, a:0,
+        opts:['A company paying to have their brand used as the official name of a stadium — generating significant annual revenue for the club','The local council owning the stadium name','A sponsorship for the pitch itself','Only relevant for new stadiums'],
+        exp:'Naming rights deals are increasingly common — Arsenal\'s Emirates Stadium generates naming rights revenue annually from the agreement with Emirates airline.' },
+      { q:'What is "matchday revenue"?', difficulty:1, a:3,
+        opts:['Broadcasting revenue from televised matches','Revenue from transfer fees on deadline day','Only ticket sales','All revenue generated from people attending matches — tickets, hospitality, food and drink, merchandise on matchday'],
+        exp:'Matchday revenue includes everything generated at the stadium on gameday. Clubs with larger stadiums and premium hospitality earn significantly more.' },
+      { q:'Why do some clubs build hotel and conference facilities at their grounds?', difficulty:2, a:1,
+        opts:['For player accommodation','To generate non-matchday revenue by using the stadium as a commercial venue throughout the week — weddings, conferences, music concerts','For press conferences only','FIFA requires it'],
+        exp:'Stadium utilisation outside matchdays transforms a stadium from a weekly revenue generator to a daily one — extremely valuable for clubs in football-slow areas.' },
+      { q:'What is a "club academy" and why do clubs invest heavily in them?', difficulty:2, a:2,
+        opts:['A training ground for senior players','A coaching education programme','A youth development system where clubs develop players from childhood to professional level — producing sellable assets and first-team contributors','A coaching qualification'],
+        exp:'Academies produce both usable first-team players and sellable assets. Marcus Rashford and Trent Alexander-Arnold are academy success stories — their market values vastly exceeded their development costs.' },
+      { q:'What is "player trading" as a revenue strategy?', difficulty:3, a:0,
+        opts:['Buying players at a lower market value, developing them and selling at significant profit — clubs like Brentford, Porto and Ajax built their models around this','Swapping players between clubs','Loaning players for fees','Only relevant for smaller clubs'],
+        exp:'Player trading models allow smaller clubs to compete financially — buying undervalued players, developing them and selling for multiple times the purchase price.' },
+      { q:'How has streaming and social media changed football club revenues?', difficulty:3, a:3,
+        opts:['It has reduced traditional broadcasting revenue significantly','It has had no impact','It has only helped the very largest clubs','New digital revenue streams — YouTube, social media partnerships, direct-to-consumer content and streaming deals — have created entirely new income opportunities, particularly for clubs with global fanbases'],
+        exp:'Digital revenues are the newest growth area — clubs with massive global followings can monetise directly without being dependent on traditional broadcasting.' },
+    ]
+  },
+
+  { id:'biz2', title:'Club Structure & Football Management', emoji:'🏟️',
+    cat:'Football Business', xp:22, order:71,
+    desc:'How clubs are run from boardroom to training pitch.',
+    questions:[
+      { q:'What does a "Director of Football" do?', difficulty:2, a:1,
+        opts:['They manage the stadium operations','They oversee recruitment, transfers, loans and the overall sporting strategy — bridging the gap between the manager and the board on football matters','They are only responsible for commercial decisions','They make all financial decisions'],
+        exp:'The Director of Football model separates sporting decisions from managerial decisions — the manager manages the team, the DOF manages the broader football operation.' },
+      { q:'What is a "board of directors" in a football club?', difficulty:1, a:2,
+        opts:['The coaching staff','The senior playing squad','The governing body of the club — responsible for overall strategy, major financial decisions and appointing the CEO and/or manager','The scouting department'],
+        exp:'The board makes the biggest decisions — ownership structure, major investments, manager appointments and financial strategy.' },
+      { q:'What does a "CEO" of a football club do?', difficulty:2, a:0,
+        opts:['Runs the day-to-day business operations of the club — overseeing all commercial, financial and administrative functions while reporting to the board','Selects the first team squad','Manages transfers directly','Coaches the under-23s'],
+        exp:'The CEO runs everything except the football operation — commercial deals, stadium management, staff, legal, financial.' },
+      { q:'What is a "Head of Analysis" at a professional club?', difficulty:2, a:3,
+        opts:['A statistics teacher','An administrator','A nutritionist','Someone who leads the data and video analysis department — providing the manager and coaches with detailed information about opponents and their own team\'s performance'],
+        exp:'Modern clubs have entire analytics departments. The Head of Analysis translates data into actionable coaching insights.' },
+      { q:'What is a "safeguarding officer" and why are they essential in clubs with academies?', difficulty:2, a:1,
+        opts:['A security manager','A person responsible for the welfare and protection of children and vulnerable adults within the club — ensuring the environment meets safeguarding standards','A legal officer','A compliance manager'],
+        exp:'Every professional club with an academy is required to have robust safeguarding procedures — protecting young players is a fundamental legal and ethical responsibility.' },
+      { q:'What does a "kitman" (kit manager) actually do?', difficulty:1, a:2,
+        opts:['Only washing kits','Only ordering new kits','Responsible for all kit, equipment preparation, laundry, boot management and ensuring every player has correct equipment for training and matches — an essential operational role','Only relevant for professional clubs'],
+        exp:'Kit managers do far more than laundry — they\'re a constant, trusted presence who players often confide in.' },
+      { q:'What is a "Head of Sports Science"?', difficulty:2, a:0,
+        opts:['A person overseeing all physical performance — GPS tracking, fitness testing, injury prevention programmes, load management and recovery protocols for every player','A fitness instructor','A physiotherapist','A nutritionist only'],
+        exp:'Sports science has transformed modern football — the performance data collected is used to prevent injuries and optimise every training session.' },
+      { q:'What is a "player liaison officer"?', difficulty:2, a:3,
+        opts:['A contract lawyer','An agent','A youth coach','A club employee who helps players (especially new signings) settle — assisting with housing, schools, paperwork, language barriers and everyday life outside football'],
+        exp:'Player liaison officers are particularly important for international signings — the speed at which a player settles in their new country directly affects their performance.' },
+      { q:'What does a "Head of Recruitment" do?', difficulty:2, a:1,
+        opts:['Manages ticket sales','Leads the club\'s player identification and scouting strategy — directing scouts, analysing data, identifying targets and reporting to the Director of Football on potential signings','Only manages the academy','A training role'],
+        exp:'Recruitment is now a scientific, systematic process at elite clubs — the Head of Recruitment directs a network of scouts, data analysts and video analysts.' },
+      { q:'What is a "loan manager" at a professional club?', difficulty:3, a:2,
+        opts:['A financial loans officer','A banking contact','A club official who manages all players currently out on loan — monitoring their development, maintaining communication with loan clubs, and reporting progress to the manager and DOF','A contract specialist'],
+        exp:'Elite clubs with large squads send many young players on loan. The loan manager ensures each player gets appropriate game time and development — not just the right contractual terms.' },
+    ]
+  },
+
+  { id:'biz3', title:'Transfers: How They Really Work', emoji:'🔄',
+    cat:'Football Business', xp:25, order:72,
+    desc:'The real mechanics of player transfers from negotiation to announcement.',
+    questions:[
+      { q:'What is a "transfer window"?', difficulty:1, a:0,
+        opts:['A specific period (summer: roughly June-August, winter: January) during which clubs can register newly signed players for competitive matches','Any time a player can be transferred','Only applies to international transfers','Only the summer period'],
+        exp:'Transfer windows control when signings can be registered and play — outside windows, clubs can still sign but cannot register the player until the next window opens.' },
+      { q:'What is a "transfer fee"?', difficulty:1, a:2,
+        opts:['A fee paid to the player directly','A tax paid to UEFA','The fee the buying club pays to the selling club to release a player from their contract and allow them to join the new club','A fee paid to the player\'s agent only'],
+        exp:'The transfer fee goes to the selling club. The player separately negotiates their wages and any signing-on fee with their new employer.' },
+      { q:'What is a "sell-on clause"?', difficulty:2, a:3,
+        opts:['The right to buy the player back','An exit clause for the player','A release clause for the club','A provision in the sale agreement entitling the original selling club to a percentage of any future transfer fee when the player is sold again'],
+        exp:'Sell-on clauses protect the developing club — when a low-fee young player becomes a multi-million pound asset, the original club shares in that created value.' },
+      { q:'What is a "release clause"?', difficulty:2, a:1,
+        opts:['A clause allowing a club to end a player\'s contract early','A specific sum written into a player\'s contract that any club can pay to automatically trigger the player\'s release — the club cannot refuse if the clause is met','A mutual termination agreement','A loan termination clause'],
+        exp:'Release clauses give players certainty — if a club meets the clause, the player has the right to leave. Barcelona signed Dani Olmo by triggering his clause.' },
+      { q:'What is "due diligence" in a transfer?', difficulty:3, a:2,
+        opts:['A player medical only','A contract review only','The thorough investigation conducted before completing a transfer — including medical assessments, character references, financial analysis and contractual review','Only relevant for international transfers'],
+        exp:'Due diligence prevents costly mistakes — a thorough investigation before signing can reveal injury history, character issues or contractual complications.' },
+      { q:'What is an "agent\'s fee" or commission in a transfer?', difficulty:2, a:0,
+        opts:['A payment to the player\'s representative for facilitating the deal — paid by the buying club, selling club or both, typically 3-10% of the transfer fee or player\'s annual wages','A fee paid to FIFA','A legal requirement','Only relevant for international transfers'],
+        exp:'Agent fees are a significant additional cost of transfers — clubs often pay the agent\'s commission on top of the transfer fee.' },
+      { q:'What is a "loan with option to buy"?', difficulty:2, a:3,
+        opts:['A permanent transfer paid in instalments','A training loan between clubs','A rent-to-buy scheme','A loan arrangement where the buying club has the right (but not obligation) to make the transfer permanent at an agreed price at the end of the loan period'],
+        exp:'Loans with options allow clubs to trial a player before committing — very common for expensive or uncertain signings.' },
+      { q:'What does "deadlining day" mean and why does it happen?', difficulty:2, a:1,
+        opts:['A random event','The final day of the transfer window when transfer activity peaks dramatically — clubs race to complete last-minute deals before midnight when the window closes','Only relevant for the top clubs','A media creation'],
+        exp:'Deadline day happens because clubs often use the entire window to negotiate — knowing both parties want the deal creates pressure and urgency at the deadline.' },
+      { q:'What is a "structured payment" in a transfer?', difficulty:3, a:2,
+        opts:['Paying the player in instalments','Equal payments over a contract','A salary cap','Dividing the transfer fee into payment instalments over the length of the selling contract — reducing the immediate financial impact on the buying club\'s accounts'],
+        exp:'Structured payments are standard in modern transfers — a £50m transfer might be paid £10m upfront and £8m per year over five years.' },
+      { q:'What is "player power" in modern transfers?', difficulty:3, a:0,
+        opts:['A player\'s ability to force a transfer by publicly expressing a desire to leave or running down their contract — giving them significant leverage in negotiations','Only relevant for star players','A historical concept','A coaching technique'],
+        exp:'Modern contracts and social media have given players more power — a public transfer request or contract-running change the dynamics completely.' },
+    ]
+  },
+
+  { id:'biz4', title:'Getting Scouted: The Path to Pro', emoji:'⭐',
+    cat:'Football Business', xp:25, order:73,
+    desc:'Understand exactly how professional clubs identify and sign young talent.',
+    questions:[
+      { q:'What is a "scout" in professional football?', difficulty:1, a:1,
+        opts:['A player who watches opponents','A person employed by a club to identify, assess and recommend players — watching matches at all levels from academy to professional and reporting on players who fit the club\'s profile','An agent who finds players','A social media manager who finds viral clips'],
+        exp:'Scouts are the first point of contact — they watch thousands of players annually and filter down to a shortlist for the recruitment team.' },
+      { q:'What do scouts look for beyond technical ability?', difficulty:2, a:3,
+        opts:['Physical size only','Speed only','Tactical position only','Character, mentality, coachability, injury record, family stability, attitude to training — technical ability is the starting point, not the endpoint'],
+        exp:'Clubs sign the whole player — the character is as important as the skill. A technically brilliant but uncoachable player is less valuable than a good player with excellent mentality.' },
+      { q:'What is the "relative age effect" in football recruitment?', difficulty:3, a:2,
+        opts:['Older players always being better','Players born in summer being stronger','The tendency for academies to disproportionately select players born early in the selection year — giving them a temporary physical maturity advantage that disappears by adulthood','Only relevant in English football'],
+        exp:'Research consistently shows academy intake skewed toward early birth dates — December-born children are systematically underrepresented because they\'re smaller at 10-12 compared to September-born peers.' },
+      { q:'What does a "trial" involve for a young player?', difficulty:1, a:0,
+        opts:['A short training period at a club where staff assess whether the player fits their system, culture and technical standards — this could be 1 day or several weeks depending on the club\'s process','Signing a professional contract','A formal test watched by many clubs','Only relevant for older players'],
+        exp:'Trials allow clubs to see a player in their environment without commitment — and allow the player to assess the club too.' },
+      { q:'What is a "development centre" (centre of excellence)?', difficulty:2, a:3,
+        opts:['A professional academy','A sports therapy clinic','A coaching education facility','A youth programme where clubs develop local talent below the full academy age threshold — introducing players to club environments and assessing potential'],
+        exp:'Many clubs have development centres for players as young as 4-5 — identifying talent early and building a relationship with the player and family.' },
+      { q:'How important is performance in representative football (county, regional, national) for scouting?', difficulty:2, a:1,
+        opts:['The only thing that matters','Scouts use representative football as a scouting environment — if you perform well at county or regional level against better players, you come to scouts\' attention. It\'s a significant but not exclusive pathway.','Not relevant at all','Only relevant over the age of 16'],
+        exp:'Representative football is a scouting showcase — playing at county or regional level against strong opponents is highly visible to scouts.' },
+      { q:'What should a young player focus on to maximise their chances of being scouted?', difficulty:2, a:2,
+        opts:['Playing in many different positions to show versatility','Focusing on physical development only','Excelling in your position, maintaining excellent attitude, playing at the highest available level, being consistent and developing technical foundations — scouts value all these qualities','Signing with an agent as early as possible'],
+        exp:'Scouts want to see technical excellence, competitive performance and good character — not just highlights.' },
+      { q:'What role does social media play in modern player scouting?', difficulty:3, a:0,
+        opts:['Video content — highlights and full games — allows scouts to assess players they can\'t watch in person, accelerating identification of talent worldwide and making global scouting possible for even smaller clubs','No role — scouts only watch in person','Only for professional-level players','Only negative — social media distracts players'],
+        exp:'Wyscout, InStat and similar platforms allow clubs to scout players globally through video — a Spanish club can analyse an English 16-year-old without flying anyone over.' },
+      { q:'What is a "scholarship" in English football?', difficulty:2, a:3,
+        opts:['A university scholarship','An academic bursary','A financial grant','A two-year (16-18) development contract with an academy — providing education, coaching and a small wage while the player is assessed for a professional contract'],
+        exp:'Scholarships are the critical gateway — the two-year period (under-16s into under-18s) determines whether a player is offered a professional contract or released.' },
+      { q:'What does "being released" from an academy mean and what should a player do?', difficulty:2, a:1,
+        opts:['The career is over','Seek opportunities at lower-level clubs, continue developing, maintain fitness and attitude — many released academy players have gone on to professional careers. Jamie Vardy is the most famous example.','Return to school and stop pursuing football','Wait for the club to reinvite you'],
+        exp:'Academy release is not the end — the majority of players who become professionals were released by at least one club. Development continues outside academies.' },
+    ]
+  },
+
+];
+
+// Merge into ALL_CHAPTERS
+if (typeof ALL_CHAPTERS !== 'undefined') {
+  CAREER_CHAPTERS.forEach(function(ch) {
+    if (!ALL_CHAPTERS.find(function(c) { return c.id === ch.id; })) {
+      ALL_CHAPTERS.push(ch);
+    }
+  });
+  console.log('PitchIQ data-career.js loaded —', ALL_CHAPTERS.length, 'total chapters');
+}
